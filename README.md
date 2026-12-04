@@ -1,4 +1,4 @@
-# Synthetic Data Governance Risk in Credit-Risk Modelling
+# Synthetic Data Governance and Model Risk in Credit-Risk Modelling
 
 This repository contains the code, experiment outputs and supporting analysis for an MSc dissertation at Liverpool John Moores University. The study examines how controlled errors in AI-generated synthetic training data affect downstream credit-risk models, and how synthetic-data quality checks perform under a declared generation objective.
 
