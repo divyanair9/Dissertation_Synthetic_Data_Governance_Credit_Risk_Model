@@ -1,0 +1,132 @@
+# Master configuration (full design: 50,000-record partitions, 100 CTGAN epochs).
+
+seed: 20260818                    # master seed; per-run seeds derive from this
+
+paths:
+  raw_csv:   data/raw/accepted_2007_to_2018Q4.csv
+  interim:   data/interim
+  partitions: data/partitions
+  synthetic: data/synthetic
+  results:   results
+  figures:   results/figures
+
+# preprocessing
+data:
+  # frozen target definition
+  target_default_statuses:  ["Charged Off"]
+  target_nondefault_statuses: ["Fully Paid"]
+  # everything else (Current, In Grace Period, Late *) is dropped
+  continuous_features:
+    - loan_amnt
+    - int_rate
+    - annual_inc
+    - dti
+  categorical_features:
+    - term
+    - emp_length
+    - grade
+    - home_ownership
+  target: default_flag
+
+  # tail truncation acts on these; must be a subset of continuous_features
+  tail_variables: [loan_amnt, annual_inc, dti, int_rate]
+
+  # three disjoint partitions, equal synthetic/real training size
+  generation_n: 50000
+  real_train_n: 50000
+  test_n: 50000
+  stratify_on_target: true
+
+# generators
+generators:
+  architectures: [ctgan, gaussian_copula]
+  ctgan:
+    epochs: 100                   # fallback lever #1 → 50, then 30
+    batch_size: 500
+    verbose: true
+  sample_n: 50000                 # fallback lever #2 → 25000
+  replicates: 5                   # fit once, sample five times
+
+# fidelity metrics
+fidelity:
+  mmd:
+    subsample: 4000               # per side; exact MMD on 50k x 50k is infeasible
+    n_draws: 5                    # average MMD over this many subsample draws
+    kernel: rbf
+    bandwidth: median             # computed ONCE on real reference, then frozen
+  frechet:
+    eps: 1.0e-6                   # diagonal stabiliser for the matrix sqrt
+
+# quality gates
+gates:
+  # thresholds are calibrated on clean data before any artefact is evaluated
+  calibration:
+    n_clean_draws: 30             # clean synthetic draws used to build the null
+    percentile: 95                # pass if below the 95th pct of the clean null
+  tail:
+    default_ratio_lo: 0.8
+    default_ratio_hi: 1.2
+    feature_coverage_lo: 0.8
+    feature_coverage_hi: 1.2
+    feature_tail_pct: 95          # which percentile defines "the tail"
+  utility:
+    auc_tolerance: 0.03           # TSTR AUC within 3pp of the real-data baseline
+  privacy:
+    enabled: true
+    scored_in_h4: false           # reported, never scored
+
+# artefacts
+artefacts:
+  diversity_loss:
+    k_prototypes_k: 8
+    gamma: null                   # null => kmodes default heuristic
+    severities: [0.20, 0.50, 0.80]        # target minority-mode mass reduction
+  tail_truncation:
+    severities: [0.05, 0.10, 0.20]        # 95th / 90th / 80th percentile cuts
+  tail_overrepresentation:
+    severities: [1.5, 2.0, 3.0]           # multiples of baseline default rate
+  dependency_distortion:
+    severities: [0.10, 0.20, 0.30]        # proportional Spearman shift
+    # pre-registered pairs, fixed before any result is seen
+    feature_pairs:
+      - [int_rate, grade_ord]
+      - [dti, annual_inc]
+      - [loan_amnt, annual_inc]
+    direction: -1                 # -1 weakens the association, +1 strengthens
+
+# downstream
+downstream:
+  model: xgboost
+  params:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.1
+    objective: "binary:logistic"
+    eval_metric: "auc"
+    tree_method: hist
+    n_jobs: -1
+  expected_loss:
+    lgd: 0.40                     # fixed simplifying assumption
+    ead_column: loan_amnt         # EAD proxy
+    tail_pct: 0.05                # top 5% of the REAL baseline loss distribution
+  sensitivity:
+    lgd_values: [0.30, 0.40, 0.50]
+    ead_alternatives: [loan_amnt, funded_amnt]
+
+# analysis
+analysis:
+  bootstrap_n: 2000
+  ci: 0.95
+  thresholds:                     # pre-specified materiality thresholds
+    el_pct: 5.0
+    tail_el_pct: 5.0
+    gini: 0.05
+    gdr_min: 0.80
+    fpr_max: 0.10
+    br_min: 3.0
+
+# compute pilot
+pilot:
+  sample_sizes: [5000, 10000, 25000]
+  epochs: [10, 25]
+  budget_hours_per_fit: 1.5       # hours allowed per 50k/100-epoch fit

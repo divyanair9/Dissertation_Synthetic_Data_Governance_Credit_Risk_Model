@@ -1,0 +1,68 @@
+{
+ "Kaggle|pooled": {
+  "all": {
+   "dr_lo": 0.964,
+   "dr_hi": 1.6123,
+   "cov_lo": 0.2598,
+   "auc_tol": 0.1056
+  }
+ },
+ "Kaggle|per_architecture": {
+  "ctgan": {
+   "dr_lo": 1.2355,
+   "dr_hi": 1.6127,
+   "cov_lo": 0.2582,
+   "auc_tol": 0.1078
+  },
+  "gaussian_copula": {
+   "dr_lo": 0.9633,
+   "dr_hi": 1.02,
+   "cov_lo": 0.6162,
+   "auc_tol": 0.0901
+  }
+ },
+ "Run 1|pooled": {
+  "all": {
+   "dr_lo": 0.964,
+   "dr_hi": 1.9814,
+   "cov_lo": 0.2598,
+   "auc_tol": 0.0921
+  }
+ },
+ "Run 1|per_architecture": {
+  "ctgan": {
+   "dr_lo": 1.2355,
+   "dr_hi": 1.9847,
+   "cov_lo": 0.2582,
+   "auc_tol": 0.0769
+  },
+  "gaussian_copula": {
+   "dr_lo": 0.9633,
+   "dr_hi": 1.02,
+   "cov_lo": 0.6162,
+   "auc_tol": 0.0956
+  }
+ },
+ "Run 3|pooled": {
+  "all": {
+   "dr_lo": 0.9626,
+   "dr_hi": 1.9814,
+   "cov_lo": 0.448,
+   "auc_tol": 0.1056
+  }
+ },
+ "Run 3|per_architecture": {
+  "ctgan": {
+   "dr_lo": 1.5944,
+   "dr_hi": 1.9847,
+   "cov_lo": 0.4476,
+   "auc_tol": 0.1078
+  },
+  "gaussian_copula": {
+   "dr_lo": 0.9626,
+   "dr_hi": 1.0183,
+   "cov_lo": 0.6144,
+   "auc_tol": 0.0957
+  }
+ }
+}

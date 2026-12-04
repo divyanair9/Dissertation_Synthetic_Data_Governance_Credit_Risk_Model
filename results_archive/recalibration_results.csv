@@ -1,0 +1,7 @@
+test_run,calibration,GDR,FPR,FPR_ctgan,FPR_gc,BR,BR_lo,BR_hi,mean_absEL_passed,n_passed_art,n_passed_clean,GDR_by_cond
+Kaggle,pooled,0.8,0.6,1.0,0.2,3.5057703970854077,2.2257661085614457,6.213399791641399,12.073595307531656,24,4,"{'dependency_distortion': 0.5, 'diversity_loss': 0.87, 'tail_overrepresentation': 0.83, 'tail_truncation': 1.0}"
+Kaggle,per_architecture,0.9166666666666666,0.8,1.0,0.6,7.588208052164625,5.561432637156696,10.873911614709613,5.578030112584938,10,2,"{'dependency_distortion': 0.67, 'diversity_loss': 1.0, 'tail_overrepresentation': 1.0, 'tail_truncation': 1.0}"
+Run 1,pooled,0.7416666666666667,0.6,1.0,0.2,1.9613803177743463,1.2801420003384314,3.2236190631617005,21.029865696964656,31,4,"{'dependency_distortion': 0.33, 'diversity_loss': 0.83, 'tail_overrepresentation': 0.8, 'tail_truncation': 1.0}"
+Run 1,per_architecture,0.825,0.7,1.0,0.4,2.4122796374410194,1.4547611427902063,5.002000535000875,17.098997986493952,21,3,"{'dependency_distortion': 0.47, 'diversity_loss': 0.83, 'tail_overrepresentation': 1.0, 'tail_truncation': 1.0}"
+Run 3,pooled,0.725,0.5,1.0,0.0,2.1193795341573085,1.4459346264526536,3.212775866800944,18.321391294129565,33,5,"{'dependency_distortion': 0.33, 'diversity_loss': 0.8, 'tail_overrepresentation': 0.77, 'tail_truncation': 1.0}"
+Run 3,per_architecture,0.8833333333333333,0.6,1.0,0.2,5.634794937442091,4.327410575638184,7.6074201580645715,6.891108226148317,14,4,"{'dependency_distortion': 0.53, 'diversity_loss': 1.0, 'tail_overrepresentation': 1.0, 'tail_truncation': 1.0}"
